@@ -10,6 +10,7 @@ Daily Databricks pipeline that archives Argentina's official supermarket price d
 - Current state: 13 days loaded, ~177 million rows in the fact table.
 
 **Stack:** Databricks · SQL · Python · Delta Lake · Unity Catalog
+
 **Status:** running
 
 *The full documentation below is in Spanish.*
