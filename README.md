@@ -1,3 +1,21 @@
+## English summary
+
+Daily Databricks pipeline that archives Argentina's official supermarket price dataset (a ~310 MB ZIP that gets overwritten every week) and answers: how much did a fixed basket of products go up, and which chain sells it cheapest?
+
+- Processes ~14 million prices per day with a medallion architecture (landing → bronze → silver → gold).
+- Idempotent ingestion keyed on each file's SHA-256 hash: the same ZIP is never loaded twice.
+- Broken store files go to quarantine; the rest of the day still loads.
+- SCD Type 2 on stores and products. Fixed 15-product basket (base 100), median price per chain, outliers excluded.
+- A daily Workflow runs everything and feeds a dashboard.
+- Current state: 13 days loaded, ~177 million rows in the fact table.
+
+**Stack:** Databricks · SQL · Python · Delta Lake · Unity Catalog
+**Status:** running
+
+*The full documentation below is in Spanish.*
+
+---
+
 # sepa_precios
 
 Pipeline en Databricks que procesa ~14 millones de precios por día del ZIP de [Precios Claros](https://datos.produccion.gob.ar/dataset/sepa-precios), los transforma en medallion (landing → bronze → silver → gold), implementa SCD Type 2 en sucursal y producto, y lo orquesta un Workflow diario.
